@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pengembaraan Khulafa Ar-Rasyidin</title>
+<meta name="description" content="Kuiz interaktif Pelajaran 26: Keunggulan Perjuangan Khulafa Ar-Rasyidin." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0d2a2c;        /* midnight teal */
+    --ink-2:#103638;
+    --gold:#d8a93d;       /* brass gold */
+    --gold-soft:#eccf86;
+    --sand:#ead9b0;       /* desert sand */
+    --parch:#f6efe0;      /* parchment card */
+    --parch-edge:#e3d4ad;
+    --green:#2f8d6a;      /* correct */
+    --green-soft:#e2f1ea;
+    --clay:#bf5239;       /* wrong */
+    --clay-soft:#f6e2da;
+    --muted:#5d6f6a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #18484a 0%, transparent 60%),
+      linear-gradient(180deg,#0d2a2c 0%,#0a2123 100%);
+    min-height:100vh;
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:clamp(14px,3vw,40px);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* subtle islamic geometric backdrop */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23d8a93d' stroke-width='1'><path d='M40 4 L52 28 L76 40 L52 52 L40 76 L28 52 L4 40 L28 28 Z'/><circle cx='40' cy='40' r='10'/></g></svg>");
+    background-size:80px 80px;
+  }
+  .stage{position:relative;z-index:1;width:100%;max-width:720px}
+
+  /* ---------- Header / journey track ---------- */
+  .brand{text-align:center;margin-bottom:18px}
+  .eyebrow{
+    font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:6px;
+  }
+  .brand h1{
+    font-family:'Amiri',serif;font-weight:700;color:var(--sand);
+    font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;
+  }
+  .brand h1 span{color:var(--gold)}
+
+  .track{display:flex;justify-content:center;gap:6px;margin:16px 0 4px}
+  .stop{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:120px}
+  .star{width:30px;height:30px;position:relative;opacity:.35;transition:.4s}
+  .star svg{width:100%;height:100%;display:block}
+  .stop.active .star{opacity:1;filter:drop-shadow(0 0 8px rgba(216,169,61,.6))}
+  .stop.done .star{opacity:1}
+  .stop small{font-size:.62rem;color:var(--sand);opacity:.7;text-align:center;letter-spacing:.02em}
+  .stop.active small{opacity:1;color:var(--gold);font-weight:700}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--parch);
+    border:1px solid var(--parch-edge);
+    border-radius:20px;
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.55);
+    padding:clamp(22px,4vw,38px);
+    position:relative;overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:20px;border:1px solid rgba(216,169,61,.25);pointer-events:none;margin:6px}
+
+  /* ---------- Intro ---------- */
+  .intro h2{font-family:'Amiri',serif;font-size:1.5rem;margin-bottom:10px}
+  .intro p{color:var(--muted);line-height:1.65;margin-bottom:14px}
+  .intro ul{list-style:none;display:grid;gap:10px;margin:18px 0 24px}
+  .intro li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--ink-2)}
+  .intro li b{color:var(--gold);font-family:'Amiri',serif}
+
+  .btn{
+    appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:700;
+    background:linear-gradient(180deg,var(--gold) 0%,#c2922c 100%);
+    color:#2a1c00;padding:14px 26px;border-radius:12px;font-size:1rem;
+    box-shadow:0 8px 20px -8px rgba(216,169,61,.8);transition:.18s;width:100%;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--parch-edge)}
+
+  /* ---------- Quiz ---------- */
+  .qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .qcount{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .score-pill{font-weight:800;color:var(--ink);background:var(--sand);padding:5px 12px;border-radius:999px;font-size:.85rem}
+  .progress{height:6px;background:var(--parch-edge);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0;transition:width .4s}
+  .era-tag{display:inline-block;font-family:'Amiri',serif;font-size:.8rem;color:var(--gold);border:1px solid rgba(216,169,61,.5);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+  .question{font-family:'Amiri',serif;font-size:clamp(1.2rem,3.2vw,1.5rem);line-height:1.4;margin-bottom:20px}
+  .options{display:grid;gap:11px}
+  .opt{
+    text-align:left;background:#fff;border:1.5px solid var(--parch-edge);
+    border-radius:13px;padding:14px 16px;font-family:inherit;font-size:.98rem;
+    color:var(--ink);cursor:pointer;transition:.15s;display:flex;gap:12px;align-items:center;
+  }
+  .opt .mark{flex:0 0 26px;height:26px;border-radius:7px;background:var(--sand);color:var(--ink-2);font-weight:800;display:grid;place-items:center;font-size:.85rem;transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--gold);transform:translateX(3px)}
+  .opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .opt.correct{background:var(--green-soft);border-color:var(--green)}
+  .opt.correct .mark{background:var(--green);color:#fff}
+  .opt.wrong{background:var(--clay-soft);border-color:var(--clay)}
+  .opt.wrong .mark{background:var(--clay);color:#fff}
+  .opt:disabled{cursor:default}
+
+  .feedback{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:.92rem;line-height:1.55;display:none}
+  .feedback.show{display:block;animation:rise .35s ease}
+  .feedback.ok{background:var(--green-soft);border-left:4px solid var(--green)}
+  .feedback.no{background:var(--clay-soft);border-left:4px solid var(--clay)}
+  .feedback b{font-family:'Amiri',serif}
+  .next-row{margin-top:16px;display:none}
+  .next-row.show{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- Result ---------- */
+  .result{text-align:center}
+  .medal{width:96px;height:96px;margin:0 auto 8px}
+  .result h2{font-family:'Amiri',serif;font-size:1.8rem;margin-bottom:4px}
+  .result .big{font-size:3rem;font-family:'Amiri',serif;color:var(--gold);font-weight:700;line-height:1}
+  .result .of{color:var(--muted);font-weight:600;margin-bottom:14px}
+  .verdict{color:var(--ink-2);line-height:1.6;margin-bottom:22px;font-size:1rem}
+  .res-actions{display:grid;gap:10px}
+  .footnote{text-align:center;color:var(--sand);opacity:.55;font-size:.74rem;margin-top:18px}
+  .footnote b{color:var(--gold-soft)}
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="brand">
+    <div class="eyebrow">Pelajaran 26 · Pendidikan Islam</div>
+    <h1>Pengembaraan <span>Khulafa Ar-Rasyidin</span></h1>
+    <nav class="track" id="track" aria-label="Kemajuan pengembaraan"></nav>
+  </header>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <p class="footnote">Berlandaskan <b>al-Quran &amp; As-Sunnah</b> · Konsep Syura</p>
+</main>
+
+<script>
+/* ============ DATA ============ */
+const ERAS = [
+  {key:"abubakar", name:"Abu Bakar", years:"11–13H"},
+  {key:"umar",     name:"Umar",      years:"13–23H"},
+  {key:"uthman",   name:"Uthman",    years:"23–35H"},
+  {key:"ali",      name:"Ali",       years:"35–40H"},
+];
+
+const QUESTIONS = [
+  // ---- Abu Bakar ----
+  {era:0, q:"Apakah maksud gelaran “As-Siddiq” bagi Sayidina Abu Bakar?",
+   o:["Orang yang paling benar dalam kata-katanya","Pemisah antara hak dan batil","Yang memiliki dua cahaya","Bapa si tanah"],
+   a:0, why:"As-Siddiq bermaksud orang yang paling benar dalam kata-katanya. Beliau juga digelar Atiq — bebas daripada api neraka."},
+  {era:0, q:"Di manakah dan pada tahun berapa Sayidina Abu Bakar dilahirkan?",
+   o:["Madinah, 632M","Mekah, 572M","Mekah, 584M","Taif, 576M"],
+   a:1, why:"Beliau lahir di Mekah pada 572M, iaitu 2 tahun selepas kelahiran Rasulullah SAW."},
+  {era:0, q:"Siapakah yang diarahkan oleh Abu Bakar untuk menghimpunkan al-Quran?",
+   o:["Usamah bin Ziyad","Zaid bin Thabit","Abu Lu’luah","Abdul Rahman bin Muljam"],
+   a:1, why:"Zaid bin Thabit diarahkan menghimpunkan al-Quran yang tertulis pada batu, daun, kulit binatang dan hafazan para huffaz."},
+  {era:0, q:"Antara sumbangan politik Abu Bakar ialah menghantar pasukan ke sempadan Syam. Siapakah ketuanya?",
+   o:["Usamah bin Ziyad","Umar al-Khattab","Khalid al-Walid","Saad bin Abi Waqqas"],
+   a:0, why:"Beliau meneruskan cita-cita Rasulullah dengan menghantar pasukan Usamah bin Ziyad ke sempadan Syam memerangi kerajaan Rom."},
+
+  // ---- Umar ----
+  {era:1, q:"Apakah maksud gelaran “Al-Farouq” bagi Sayidina Umar?",
+   o:["Bebas daripada api neraka","Pemisah antara hak dan batil","Bapa si tanah","Yang memiliki dua cahaya"],
+   a:1, why:"Al-Farouq bermaksud pemisah antara yang hak (benar) dan yang batil (salah)."},
+  {era:1, q:"Sayidina Umar dikenang kerana mengasaskan satu sistem masa Islam. Apakah ia?",
+   o:["Takwim Masihi","Takwim Islam (Hijrah)","Sistem protokol","Mushaf Uthmani"],
+   a:1, why:"Antara sumbangan sosial Umar ialah mengasaskan takwim Islam dan menetapkan wang sara hidup rakyat."},
+  {era:1, q:"Institusi kewangan negara yang ditubuhkan pada zaman Sayidina Umar ialah…",
+   o:["Baitulmal","Majlis Syura","Jabatan polis","Angkatan tentera laut"],
+   a:0, why:"Umar menubuhkan Baitulmal serta memperkenalkan cukai seperti jizyah dan kharaj."},
+  {era:1, q:"Sayidina Umar wafat akibat ditikam oleh…",
+   o:["Abdul Rahman bin Muljam","Abu Lu’luah Fairuz al-Farisi","Pemberontak di Madinah","al-Mughirah bin Syu’bah"],
+   a:1, why:"Beliau ditikam oleh Abu Lu’luah Fairuz al-Farisi, hamba kepada al-Mughirah bin Syu’bah, ketika berusia 63 tahun."},
+
+  // ---- Uthman ----
+  {era:2, q:"Mengapakah Sayidina Uthman digelar “Zu-Nurain” (memiliki dua cahaya)?",
+   o:["Kerana memimpin dua pasukan tentera","Kerana berkahwin dengan dua orang puteri Rasulullah","Kerana menyalin al-Quran dua kali","Kerana menguasai dua wilayah"],
+   a:1, why:"Zu-Nurain bermaksud yang memiliki dua cahaya — kerana beliau berkahwin dengan dua orang puteri Rasulullah SAW."},
+  {era:2, q:"Salinan semula ayat al-Quran pada zaman Uthman dikenali sebagai…",
+   o:["Mushaf Uthmani","Suhuf Ibrahim","Kitab Baitulmal","Takwim Hijrah"],
+   a:0, why:"Uthman membentuk jawatankuasa menyalin semula al-Quran yang dikenali sebagai Mushaf Uthmani."},
+  {era:2, q:"Sumbangan ketenteraan penting Sayidina Uthman ialah membina…",
+   o:["Markaz tentera di Parsi","Angkatan tentera laut","Majlis Syura","Terusan dan tali air"],
+   a:1, why:"Beliau mengukuhkan pertahanan negara dengan membina angkatan tentera laut dan melakukan perluasan kuasa."},
+  {era:2, q:"Amalan baharu yang diperkenalkan Uthman pada hari Jumaat ialah…",
+   o:["Khutbah kedua","Azan kedua","Solat sunat dua rakaat","Bacaan qunut"],
+   a:1, why:"Antara sumbangan agama Uthman ialah memperkenalkan azan kedua pada hari Jumaat."},
+
+  // ---- Ali ----
+  {era:3, q:"Apakah gelaran Sayidina Ali bin Abi Talib?",
+   o:["As-Siddiq","Al-Farouq","Abu Turab","Zu-Nurain"],
+   a:2, why:"Beliau digelar Abu Turab (Bapa si Tanah) dan juga Abu al-Hassan."},
+  {era:3, q:"Dalam bidang ilmu apakah Sayidina Ali sangat pintar dan mahir?",
+   o:["Faraid (pembahagian harta pusaka)","Perubatan","Pelayaran","Seni bina"],
+   a:0, why:"Selain panglima perang yang berani, Ali sangat pintar dan mahir dalam bidang faraid."},
+  {era:3, q:"Sayidina Ali syahid ditikam oleh… pada malam 17 Ramadhan.",
+   o:["Abu Lu’luah al-Farisi","Abdul Rahman bin Muljam","Pemberontak Baqi’","al-Mughirah bin Syu’bah"],
+   a:1, why:"Beliau syahid pada tahun 40H, ditikam oleh Abdul Rahman bin Muljam pada malam 17 Ramadhan."},
+
+  // ---- Umum ----
+  {era:3, q:"Apakah maksud “Khulafa Ar-Rasyidin”?",
+   o:["Empat sahabat yang memerintah kerajaan Islam Madinah selepas kewafatan Rasulullah","Para nabi selepas Nabi Muhammad","Panglima perang zaman jahiliah","Penulis wahyu Rasulullah"],
+   a:0, why:"Ia ialah gelaran kepada empat sahabat Rasulullah yang memerintah kerajaan Islam Madinah selepas kewafatan Baginda, berlandaskan al-Quran, As-Sunnah dan konsep Syura."},
+];
+
+/* ============ STATE ============ */
+let idx = 0, score = 0, answered = false;
+
+const card = document.getElementById('card');
+const track = document.getElementById('track');
+
+const STAR = `<svg viewBox="0 0 32 32"><path d="M16 1 L20 12 L31 16 L20 20 L16 31 L12 20 L1 16 L12 12 Z" fill="%COLOR%"/></svg>`;
+
+function buildTrack(){
+  track.innerHTML = ERAS.map((e,i)=>`
+    <div class="stop" data-i="${i}">
+      <div class="star">${STAR.replace('%COLOR%','#d8a93d')}</div>
+      <small>${e.name}<br>${e.years}</small>
+    </div>`).join('');
+}
+function paintTrack(curEra){
+  [...track.children].forEach((el,i)=>{
+    el.classList.toggle('active', i===curEra);
+    el.classList.toggle('done', i<curEra);
+  });
+}
+
+/* ============ SCREENS ============ */
+function renderIntro(){
+  paintTrack(-1);
+  card.innerHTML = `
+    <div class="intro">
+      <h2>Selamat datang, pengembara ilmu</h2>
+      <p>Susuri empat zaman pemerintahan para khalifah yang dijanjikan syurga. Setiap jawapan betul menerangi satu bintang pada laluan pengembaraanmu.</p>
+      <ul>
+        <li><b>15</b> soalan merentasi 4 zaman khalifah</li>
+        <li><b>★</b> Maklum balas ringkas selepas setiap jawapan</li>
+        <li><b>۞</b> Anugerah berdasarkan markah akhir</li>
+      </ul>
+      <button class="btn" id="start">Mulakan Pengembaraan</button>
+    </div>`;
+  document.getElementById('start').onclick = ()=>{ idx=0; score=0; renderQuestion(); };
+}
+
+function renderQuestion(){
+  answered = false;
+  const item = QUESTIONS[idx];
+  paintTrack(item.era);
+  const pct = (idx/QUESTIONS.length)*100;
+  card.innerHTML = `
+    <div class="qmeta">
+      <span class="qcount">Soalan ${idx+1} / ${QUESTIONS.length}</span>
+      <span class="score-pill">⭐ ${score}</span>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <span class="era-tag">Zaman Sayidina ${ERAS[item.era].name}</span>
+    <p class="question">${item.q}</p>
+    <div class="options" id="opts">
+      ${item.o.map((t,i)=>`
+        <button class="opt" data-i="${i}">
+          <span class="mark">${String.fromCharCode(65+i)}</span>
+          <span>${t}</span>
+        </button>`).join('')}
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="next-row" id="nextRow">
+      <button class="btn" id="next">${idx===QUESTIONS.length-1?'Lihat Keputusan':'Soalan Seterusnya'}</button>
+    </div>`;
+
+  document.querySelectorAll('.opt').forEach(b=>b.onclick = ()=>choose(parseInt(b.dataset.i)));
+}
+
+function choose(chosen){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[idx];
+  const opts = [...document.querySelectorAll('.opt')];
+  opts.forEach(b=>b.disabled = true);
+  opts[item.a].classList.add('correct');
+
+  const fb = document.getElementById('fb');
+  if(chosen===item.a){
+    score++;
+    // light up the era star
+    track.children[item.era].classList.add('done');
+    fb.className = 'feedback ok show';
+    fb.innerHTML = `<b>Benar!</b> ${item.why}`;
+  }else{
+    opts[chosen].classList.add('wrong');
+    fb.className = 'feedback no show';
+    fb.innerHTML = `<b>Belum tepat.</b> ${item.why}`;
+  }
+  document.getElementById('next').onclick = advance;
+  document.getElementById('nextRow').classList.add('show');
+}
+
+function advance(){
+  idx++;
+  if(idx<QUESTIONS.length) renderQuestion();
+  else renderResult();
+}
+
+function renderResult(){
+  paintTrack(4);
+  [...track.children].forEach(el=>el.classList.add('done'));
+  const total = QUESTIONS.length;
+  const pct = Math.round(score/total*100);
+  let title, verdict, color;
+  if(pct>=85){ title="Cemerlang!"; color="#d8a93d";
+    verdict="Semangat juang para sahabat sungguh kau hayati. Teruskan mencontohi keberanian dan pengorbanan mereka."; }
+  else if(pct>=60){ title="Bagus!"; color="#2f8d6a";
+    verdict="Pengetahuanmu kukuh. Ulang kaji sedikit lagi tentang sumbangan setiap khalifah untuk menjadi sempurna."; }
+  else{ title="Teruskan Berusaha"; color="#bf5239";
+    verdict="Setiap pengembara bermula dengan satu langkah. Semak semula buku teks MS 155–160 dan cuba lagi — kau pasti boleh!"; }
+
+  card.innerHTML = `
+    <div class="result">
+      <div class="medal">${STAR.replace('%COLOR%', color)}</div>
+      <h2>${title}</h2>
+      <div class="big">${score}</div>
+      <div class="of">daripada ${total} betul · ${pct}%</div>
+      <p class="verdict">${verdict}</p>
+      <div class="res-actions">
+        <button class="btn" id="again">Ulang Pengembaraan</button>
+        <button class="btn ghost" id="home">Kembali ke Mula</button>
+      </div>
+    </div>`;
+  document.getElementById('again').onclick = ()=>{ idx=0; score=0; renderQuestion(); };
+  document.getElementById('home').onclick = renderIntro;
+}
+
+/* ============ INIT ============ */
+buildTrack();
+renderIntro();
+</script>
+</body>
+</html>
